@@ -482,7 +482,7 @@ npm run dev
 
 Disponível em **http://localhost:5173**.
 
-### 🔑 Usuários de teste (senha `123456`)
+### 🔑 Usuários de teste (senha `123456` para todos eles)
 
 | Perfil | Login |
 |--------|-------|
@@ -586,7 +586,7 @@ Sistema-Matriculas-PUC/
 
 | Nome | GitHub |
 |------|--------|
-| Isadora Alvarenga | [@seu-usuario](https://github.com/seu-usuario) |
+| Isadora Alvarenga | [@isadoraalvarenga](https://github.com/isadoraalvarenga) |
 
 ---
 
