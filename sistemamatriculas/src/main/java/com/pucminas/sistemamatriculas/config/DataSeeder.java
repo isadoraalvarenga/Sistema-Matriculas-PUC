@@ -37,7 +37,7 @@ public class DataSeeder implements CommandLineRunner {
         if (usuarioRepo.count() > 0) return;
 
         usuario("Secretaria Geral", "secretaria", "123456", Perfil.SECRETARIA);
-        Usuario p1 = usuario("Prof. Aramuni", "professor", "123456", Perfil.PROFESSOR);
+        Usuario p1 = usuario("Prof. Glender", "professor", "123456", Perfil.PROFESSOR);
         Usuario p2 = usuario("Profa. Ana Souza", "professor2", "123456", Perfil.PROFESSOR);
         for (int i = 1; i <= 4; i++) usuario("Aluno " + i, "aluno" + i, "123456", Perfil.ALUNO);
 

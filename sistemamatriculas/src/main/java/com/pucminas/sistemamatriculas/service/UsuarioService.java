@@ -29,6 +29,13 @@ public class UsuarioService {
         return repo.findByLogin(login).orElseThrow(() -> new RegraNegocioException("Usuário não encontrado."));
     }
 
+    public Usuario atualizarNome(String login, String nome) {
+    if (nome == null || nome.isBlank()) throw new RegraNegocioException("Nome é obrigatório.");
+    Usuario u = buscarPorLogin(login);
+    u.setNome(nome.trim());
+    return repo.save(u);
+}
+
     public Usuario criar(Usuario u) {
         if (u.getSenha() == null || u.getSenha().isBlank()) throw new RegraNegocioException("Senha é obrigatória.");
         if (u.getLogin() == null || u.getLogin().isBlank()) throw new RegraNegocioException("Login é obrigatório.");
