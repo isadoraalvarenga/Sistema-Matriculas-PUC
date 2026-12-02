@@ -562,16 +562,23 @@ Sistema-Matriculas-PUC/
 
 ## 🎥 Demonstração
 
-Roteiro para apresentação:
+### Login
+![Tela de login](docs/img/login.png)
 
-1. Login como `secretaria` → abas **Períodos**, **Disciplinas**, **Cursos** e **Usuários**. Mostre também o menu do perfil (ícone no canto superior direito): **Alterar nome** e **Sair**.
-2. Login como `aluno1` → matricular em 4 obrigatórias (a 5ª é bloqueada) e em 2 optativas (a 3ª é bloqueada).
-3. Conferir a **cobrança** gerada ao final da tela do aluno.
-4. Cancelar uma matrícula e ver a cobrança ser recalculada.
-5. Login como `professor` → **Ver alunos** de cada disciplina.
-6. Login como `secretaria` → **Encerrar período**: disciplinas com menos de 3 alunos ficam `CANCELADA` e as demais `ATIVA`.
+### Aluno
+![Matrícula do aluno](docs/img/aluno-matricula.png)
+![Limite de matrículas](docs/img/aluno-erro.png)
+![Cobrança](docs/img/aluno-cobranca.png)
 
-> 📸 Adicionar os prints aqq
+### Professor
+![Lista de alunos](docs/img/professor.png)
+
+### Secretaria
+![Períodos](docs/img/secretaria-periodos.png)
+![Disciplinas](docs/img/secretaria-disciplinas.png)
+
+### Menu do perfil
+![Menu do perfil](docs/img/menu-perfil.png)
 
 ---
 

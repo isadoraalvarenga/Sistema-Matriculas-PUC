@@ -93,7 +93,10 @@ table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--borda); font-size: .94rem; }
 th { color: var(--muted); font-weight: 600; }
 tbody tr:hover { background: #f8f6f4; }
-.acoes { display: flex; gap: 6px; }
+td.acoes { white-space: nowrap; }
+td.acoes button { margin-right: 6px; }
+td.acoes button:last-child { margin-right: 0; }
+.card td button { padding: 7px 12px; font-size: .85rem; }
 
 /* ---------- Status e mensagens ---------- */
 .badge { padding: 4px 10px; border-radius: 12px; font-size: .75rem; font-weight: 600; background: #e5e7eb; }
@@ -136,3 +139,4 @@ tbody tr:hover { background: #f8f6f4; }
   .login-painel { width: 100%; border-radius: 0; }
   .login-imagem { width: 100%; opacity: .35; }
 }
+.card { overflow-x: auto; }
