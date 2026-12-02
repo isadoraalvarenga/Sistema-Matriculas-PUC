@@ -18,10 +18,16 @@ export function AuthProvider({ children }) {
     return u;
   }
 
+  async function atualizarNome(nome) {
+    const u = await request('/auth/me', { method: 'PUT', body: { nome } });
+    sessionStorage.setItem('user', JSON.stringify(u));
+    setUser(u);
+  }
+
   function logout() {
     sessionStorage.clear();
     setUser(null);
   }
 
-  return <Ctx.Provider value={{ user, login, logout }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ user, login, logout, atualizarNome }}>{children}</Ctx.Provider>;
 }

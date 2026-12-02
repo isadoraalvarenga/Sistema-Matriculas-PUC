@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
+import puc from '../assets/puc.png';
 
 export default function Login() {
   const { login } = useAuth();
@@ -21,17 +22,23 @@ export default function Login() {
   }
 
   return (
-    <div className="login-wrap">
-      <form className="card login" onSubmit={entrar}>
-        <h1>🎓 Sistema de Matrículas</h1>
-        <p className="muted">Acesse com seu usuário e senha</p>
-        <label>Usuário</label>
-        <input value={loginStr} onChange={(e) => setLogin(e.target.value)} required autoFocus />
-        <label>Senha</label>
-        <input type="password" value={senha} onChange={(e) => setSenha(e.target.value)} required />
-        {erro && <p className="erro">{erro}</p>}
-        <button type="submit">Entrar</button>
-      </form>
+    <div className="login-page">
+      <div className="login-imagem" style={{ backgroundImage: `url(${puc})` }} />
+      <section className="login-painel">
+        <form className="login-form" onSubmit={entrar}>
+          <h1>Sistema de Matrículas</h1>
+          <p className="muted">Acesse com seu usuário e senha</p>
+
+          <label>Usuário</label>
+          <input value={loginStr} onChange={(e) => setLogin(e.target.value)} required autoFocus />
+
+          <label>Senha</label>
+          <input type="password" value={senha} onChange={(e) => setSenha(e.target.value)} required />
+
+          {erro && <p className="erro">{erro}</p>}
+          <button type="submit">Entrar</button>
+        </form>
+      </section>
     </div>
   );
 }

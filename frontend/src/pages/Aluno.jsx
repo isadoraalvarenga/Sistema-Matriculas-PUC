@@ -51,59 +51,63 @@ export default function Aluno() {
         <p className="muted">Obrigatórias: {qtd('OBRIGATORIA')}/4 · Optativas: {qtd('OPTATIVA')}/2</p>
       </div>
 
-      <div className="card">
-        <h3>Disciplinas disponíveis</h3>
-        <table>
-          <thead><tr><th>Código</th><th>Disciplina</th><th>Professor</th><th>Créditos</th><th>Vagas</th><th>Status</th><th>Matricular</th></tr></thead>
-          <tbody>
-            {disciplinas.map((d) => (
-              <tr key={d.id}>
-                <td>{d.codigo}</td><td>{d.nome}</td><td>{d.professorNome}</td><td>{d.creditos}</td>
-                <td>{d.inscritos}/{d.vagas}</td>
-                <td><span className={`badge ${d.status}`}>{d.status}</span></td>
-                <td className="acoes">
-                  {jaMatriculado(d.id) ? <span className="muted">Matriculado</span> : (
-                    <>
-                      <button disabled={d.status !== 'ABERTA'} onClick={() => matricular(d.id, 'OBRIGATORIA')}>Obrigatória</button>
-                      <button className="btn-sec" disabled={d.status !== 'ABERTA'} onClick={() => matricular(d.id, 'OPTATIVA')}>Optativa</button>
-                    </>
-                  )}
-                </td>
-              </tr>
-            ))}
-            {disciplinas.length === 0 && <tr><td colSpan="7" className="muted">Nenhuma disciplina disponível.</td></tr>}
-          </tbody>
-        </table>
-      </div>
+      <div className="grid-aluno">
+        <div className="card">
+          <h3>Disciplinas disponíveis</h3>
+          <table>
+            <thead><tr><th>Código</th><th>Disciplina</th><th>Professor</th><th>Créditos</th><th>Vagas</th><th>Status</th><th>Matricular</th></tr></thead>
+            <tbody>
+              {disciplinas.map((d) => (
+                <tr key={d.id}>
+                  <td>{d.codigo}</td><td>{d.nome}</td><td>{d.professorNome}</td><td>{d.creditos}</td>
+                  <td>{d.inscritos}/{d.vagas}</td>
+                  <td><span className={`badge ${d.status}`}>{d.status}</span></td>
+                  <td className="acoes">
+                    {jaMatriculado(d.id) ? <span className="muted">Matriculado</span> : (
+                      <>
+                        <button disabled={d.status !== 'ABERTA'} onClick={() => matricular(d.id, 'OBRIGATORIA')}>Obrigatória</button>
+                        <button className="btn-sec" disabled={d.status !== 'ABERTA'} onClick={() => matricular(d.id, 'OPTATIVA')}>Optativa</button>
+                      </>
+                    )}
+                  </td>
+                </tr>
+              ))}
+              {disciplinas.length === 0 && <tr><td colSpan="7" className="muted">Nenhuma disciplina disponível.</td></tr>}
+            </tbody>
+          </table>
+        </div>
 
-      <div className="card">
-        <h3>Minhas matrículas</h3>
-        <table>
-          <thead><tr><th>Disciplina</th><th>Tipo</th><th>Semestre</th><th>Status</th><th></th></tr></thead>
-          <tbody>
-            {matriculas.map((m) => (
-              <tr key={m.id}>
-                <td>{m.disciplinaNome}</td><td>{m.tipo}</td><td>{m.semestre}</td>
-                <td><span className={`badge ${m.status}`}>{m.status}</span></td>
-                <td>{m.status === 'CONFIRMADA' && periodo && <button className="btn-perigo" onClick={() => cancelar(m.id)}>Cancelar</button>}</td>
-              </tr>
-            ))}
-            {matriculas.length === 0 && <tr><td colSpan="5" className="muted">Você ainda não possui matrículas.</td></tr>}
-          </tbody>
-        </table>
-      </div>
+        <div>
+          <div className="card">
+            <h3>Minhas matrículas</h3>
+            <table>
+              <thead><tr><th>Disciplina</th><th>Tipo</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                {matriculas.map((m) => (
+                  <tr key={m.id}>
+                    <td>{m.disciplinaNome}</td><td>{m.tipo}</td>
+                    <td><span className={`badge ${m.status}`}>{m.status}</span></td>
+                    <td>{m.status === 'CONFIRMADA' && periodo && <button className="btn-perigo" onClick={() => cancelar(m.id)}>Cancelar</button>}</td>
+                  </tr>
+                ))}
+                {matriculas.length === 0 && <tr><td colSpan="4" className="muted">Você ainda não possui matrículas.</td></tr>}
+              </tbody>
+            </table>
+          </div>
 
-      <div className="card">
-        <h3>💰 Cobrança (sistema de cobranças notificado)</h3>
-        <table>
-          <thead><tr><th>Semestre</th><th>Valor total</th><th>Status</th></tr></thead>
-          <tbody>
-            {cobrancas.map((c) => (
-              <tr key={c.id}><td>{c.semestre}</td><td>R$ {c.valorTotal.toFixed(2)}</td><td>{c.status}</td></tr>
-            ))}
-            {cobrancas.length === 0 && <tr><td colSpan="3" className="muted">Sem cobranças.</td></tr>}
-          </tbody>
-        </table>
+          <div className="card">
+            <h3>💰 Cobrança</h3>
+            <table>
+              <thead><tr><th>Semestre</th><th>Valor total</th><th>Status</th></tr></thead>
+              <tbody>
+                {cobrancas.map((c) => (
+                  <tr key={c.id}><td>{c.semestre}</td><td>R$ {c.valorTotal.toFixed(2)}</td><td>{c.status}</td></tr>
+                ))}
+                {cobrancas.length === 0 && <tr><td colSpan="3" className="muted">Sem cobranças.</td></tr>}
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </>
   );
