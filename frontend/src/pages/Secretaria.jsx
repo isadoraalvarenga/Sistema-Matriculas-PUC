@@ -153,13 +153,20 @@ function Disciplinas() {
       <Msg m={msg} />
       <div className="card">
         <table>
-          <thead><tr><th>Código</th><th>Disciplina</th><th>Professor</th><th>Semestre</th><th>Inscritos</th><th>Status</th><th></th></tr></thead>
+          <thead><tr><th>Código</th><th>Disciplina</th><th>Professor</th><th>Semestre</th><th>Inscritos</th><th>Status</th><th>Previsão</th><th></th></tr></thead>
           <tbody>
             {lista.map((d) => (
               <tr key={d.id}>
                 <td>{d.codigo}</td><td>{d.nome}</td><td>{d.professorNome}</td><td>{d.semestre}</td>
                 <td>{d.inscritos}/{d.vagas}</td>
                 <td><span className={`badge ${d.status}`}>{d.status}</span></td>
+                <td>
+                    {d.status === 'ABERTA' || d.status === 'LOTADA'
+                      ? (d.inscritos >= 3
+                          ? <span className="badge ATIVA">Será ativa</span>
+                          : <span className="badge CANCELADA">Faltam {3 - d.inscritos}</span>)
+                      : '—'}
+                  </td>
                 <td><button className="btn-perigo" onClick={() => remover(d.id)}>Remover</button></td>
               </tr>
             ))}
