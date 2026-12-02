@@ -1,6 +1,6 @@
 # 🎓 Sistema de Matrículas PUC
 
-> Sistema web para informatizar as matrículas de uma universidade: a secretaria monta o currículo e abre o período, os alunos se matriculam e cancelam, os professores consultam suas turmas e o sistema de cobranças é notificado automaticamente.
+> Sistema web para informatizar as matrículas de uma universidade ( aqui, a PUC)
 
 ![Java](https://img.shields.io/badge/Java-25-007ec6?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.2.0-007ec6?style=for-the-badge&logo=springboot&logoColor=white)
